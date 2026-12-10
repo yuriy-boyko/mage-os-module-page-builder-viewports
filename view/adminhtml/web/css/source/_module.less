@@ -9,7 +9,9 @@
                 margin: 0;
                 max-width: 100%;
                 transform: translateX(-50%);
-                width: var(--mageos-pbv-width);
+                // the stage frames each full-width or full-bleed row; the picker measures that frame (--mageos-pbv-chrome,
+                // 34px until it has) so the content inside it has the width chosen, like the page on the storefront
+                width: calc(var(--mageos-pbv-width) + var(--mageos-pbv-chrome, 34px));
             }
         }
     }

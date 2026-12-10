@@ -6,10 +6,21 @@ add Page Builder viewports (no per-size styles, no "hide on tablet").
 ## What it does
 - Adds a **Width** list to the stage header (after the Desktop/Mobile buttons) with the configured presets, a field for
   any width (240–3840 px, confirm with Enter) and a **×** button that goes back to the default desktop view.
-- The canvas width comes from a CSS variable (`--mageos-pbv-width`) instead of Page Builder's hard-coded 768 px.
+- The canvas width comes from a CSS variable (`--mageos-pbv-width`) instead of Page Builder's hard-coded 768 px. The
+  canvas is made wider by the frame the stage draws around full-width and full-bleed rows (`--mageos-pbv-chrome`,
+  about 34 px), so the content of such a row has exactly the chosen width, like the page on the storefront. The frame
+  is measured from the stage when a width is chosen, not hard-coded (34 px is only the fallback).
 - Up to 767 px (Page Builder's mobile maximum) the stage switches to Page Builder's *mobile* viewport, wider widths use
   *desktop*. Page Builder's real media queries and per-viewport styles therefore keep working.
 - Page Builder's own Desktop and Mobile buttons reset the picker.
+
+## Known limits
+- Contained rows have almost no frame, so they are about 32 px wider than the chosen width.
+- CMS Widgets in columns (row > column group > column line > column) are laid out by the CMS Widget previews at the
+  width they have on the storefront (the share of their column in the chosen page width) and shown scaled down to fit
+  the narrower element, so text wraps like on the storefront but looks smaller. Page Builder does not let a column
+  group be dropped into a column, so this is the deepest nesting that is covered. Anything nested deeper, and other
+  Page Builder elements in columns, is shown at the width the stage gives it (about 62 px narrower per level).
 
 ## Configuration
 Stores → Configuration → General → Content Management → **Page Builder Preview Widths**

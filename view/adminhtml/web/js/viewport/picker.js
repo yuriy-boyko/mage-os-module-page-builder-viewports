@@ -20,6 +20,44 @@ define([
         DEFAULT_MOBILE_MAX = 767;
 
     /**
+     * @param {HTMLElement} element
+     * @returns {Number} width of the left and right borders of the element
+     */
+    function borderWidth(element) {
+        var style = window.getComputedStyle(element);
+
+        return (parseFloat(style.borderLeftWidth) || 0) + (parseFloat(style.borderRightWidth) || 0);
+    }
+
+    /**
+     * Width the stage itself takes around the content of a full-width or full-bleed row: the frame of the canvas, of
+     * the row (affordance) and of the element. The canvas is made that much wider, so the content has the chosen
+     * width, like the page on the storefront. Measured from the stage, not assumed, because it depends on the Page
+     * Builder version and the admin theme.
+     *
+     * @param {HTMLElement} wrapper stage wrapper
+     * @returns {Number|null} null when the stage has no CMS Widget placed directly in such a row yet
+     */
+    function measureChrome(wrapper) {
+        var canvas = wrapper.querySelector('.pagebuilder-canvas'),
+            widgets = wrapper.querySelectorAll('[data-content-type="widget"]'),
+            i,
+            row,
+            item;
+
+        for (i = 0; i < widgets.length; i++) {
+            item = widgets[i].closest('.pagebuilder-content-type') || widgets[i];
+            row = item.closest('.pagebuilder-affordance-row');
+            // an element placed directly in the row (not in columns, which add frames of their own)
+            if (row && canvas && row.clientWidth && !item.closest('[data-content-type="column-group"]')) {
+                return Math.round(canvas.getBoundingClientRect().width - row.clientWidth + borderWidth(item));
+            }
+        }
+
+        return null;
+    }
+
+    /**
      * Puts the chosen width on the stage wrapper: the style sheet reads it from a CSS variable
      */
     ko.bindingHandlers.mageosPbvStage = {
@@ -29,7 +67,8 @@ define([
          */
         update: function (element, valueAccessor) {
             var width = parseInt(ko.unwrap(valueAccessor()), 10) || 0,
-                wrapper = element.closest('.pagebuilder-stage-wrapper');
+                wrapper = element.closest('.pagebuilder-stage-wrapper'),
+                chrome;
 
             if (!wrapper) {
                 return;
@@ -37,6 +76,10 @@ define([
             wrapper.classList.toggle('mageos-pbv-custom', width > 0);
             if (width > 0) {
                 wrapper.style.setProperty('--mageos-pbv-width', width + 'px');
+                chrome = measureChrome(wrapper);
+                if (chrome !== null) {
+                    wrapper.style.setProperty('--mageos-pbv-chrome', chrome + 'px');
+                }
             } else {
                 wrapper.style.removeProperty('--mageos-pbv-width');
             }
