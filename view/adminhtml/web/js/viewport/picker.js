@@ -1,0 +1,193 @@
+/**
+ * Width picker of the Page Builder stage.
+ *
+ * It only changes how wide the stage canvas is. Page Builder keeps its own two viewports: a width up to its mobile
+ * maximum (767 px) switches it to "mobile", anything wider to "desktop", so the stage shows what the storefront shows
+ * at that width and nothing new is stored in the content. Page Builder's own Desktop and Mobile buttons reset the
+ * picker. The chosen width is also published as config "viewportWidth" and the event
+ * "stage:viewportWidthChangeAfter", so content that renders itself (the CMS Widget previews) can follow it.
+ */
+define([
+    'knockout',
+    'mage/translate',
+    'Magento_PageBuilder/js/config',
+    'Magento_PageBuilder/js/events'
+], function (ko, $t, Config, events) {
+    'use strict';
+
+    var MIN_WIDTH = 240,
+        MAX_WIDTH = 3840,
+        DEFAULT_MOBILE_MAX = 767;
+
+    /**
+     * Puts the chosen width on the stage wrapper: the style sheet reads it from a CSS variable
+     */
+    ko.bindingHandlers.mageosPbvStage = {
+        /**
+         * @param {HTMLElement} element
+         * @param {Function} valueAccessor
+         */
+        update: function (element, valueAccessor) {
+            var width = parseInt(ko.unwrap(valueAccessor()), 10) || 0,
+                wrapper = element.closest('.pagebuilder-stage-wrapper');
+
+            if (!wrapper) {
+                return;
+            }
+            wrapper.classList.toggle('mageos-pbv-custom', width > 0);
+            if (width > 0) {
+                wrapper.style.setProperty('--mageos-pbv-width', width + 'px');
+            } else {
+                wrapper.style.removeProperty('--mageos-pbv-width');
+            }
+        }
+    };
+
+    /**
+     * @param {*} presets from the stage configuration
+     * @returns {Array} valid presets: {label, width}
+     */
+    function normalizePresets(presets) {
+        var seen = {};
+
+        return (Array.isArray(presets) ? presets : []).filter(function (preset) {
+            var width = parseInt(preset && preset.width, 10);
+
+            if (!preset || !preset.label || !width || width < MIN_WIDTH || width > MAX_WIDTH || seen[width]) {
+                return false;
+            }
+            seen[width] = true;
+            preset.width = width;
+
+            return true;
+        });
+    }
+
+    /**
+     * @param {PageBuilder} pageBuilder
+     * @constructor
+     */
+    function Picker(pageBuilder) {
+        var self = this,
+            presets = normalizePresets(Config.getConfig('mageosViewportPresets'));
+
+        this.pageBuilder = pageBuilder;
+        this.minWidth = MIN_WIDTH;
+        this.maxWidth = MAX_WIDTH;
+        this.width = ko.observable(0);
+        this.customValue = ko.observable('');
+        this.applying = false;
+
+        this.options = ko.pureComputed(function () {
+            var width = self.width(),
+                list = [{label: $t('Page Builder default'), value: '0'}];
+
+            presets.forEach(function (preset) {
+                list.push({label: preset.label + ' · ' + preset.width + ' px', value: String(preset.width)});
+            });
+            if (width && !presets.some(function (preset) {
+                return preset.width === width;
+            })) {
+                list.push({label: $t('Custom') + ' · ' + width + ' px', value: String(width)});
+            }
+
+            return list;
+        });
+
+        this.selected = ko.pureComputed({
+            /**
+             * @returns {String}
+             */
+            read: function () {
+                return String(self.width());
+            },
+
+            /**
+             * @param {String} value
+             */
+            write: function (value) {
+                self.setWidth(parseInt(value, 10) || 0);
+            }
+        });
+
+        // Page Builder's own Desktop / Mobile buttons: back to its normal sizes
+        events.on('stage:' + pageBuilder.id + ':viewportChangeAfter', function () {
+            if (!self.applying && self.width()) {
+                self.width(0);
+                Config.setConfig({viewportWidth: 0});
+                events.trigger('stage:viewportWidthChangeAfter', {width: 0});
+            }
+        });
+    }
+
+    /**
+     * @returns {Number} widest width that Page Builder treats as mobile
+     */
+    Picker.prototype.getMobileMax = function () {
+        var viewports = Config.getConfig('viewports') || {},
+            max = parseInt((((viewports.mobile || {}).conditions) || {})['max-width'], 10);
+
+        return max || DEFAULT_MOBILE_MAX;
+    };
+
+    /**
+     * @param {Number} width in px; 0 for Page Builder's default
+     */
+    Picker.prototype.setWidth = function (width) {
+        var viewports = Config.getConfig('viewports') || {},
+            viewport;
+
+        width = parseInt(width, 10) || 0;
+        if (width && (width < MIN_WIDTH || width > MAX_WIDTH)) {
+            return;
+        }
+        this.applying = true;
+        try {
+            this.width(width);
+            // before the viewport switch: content that renders itself on the switch must already see the width
+            Config.setConfig({viewportWidth: width});
+            // 0 (Page Builder default) is the desktop view
+            viewport = width && width <= this.getMobileMax() ? 'mobile' : this.pageBuilder.defaultViewport;
+            if (viewports[viewport] && this.pageBuilder.viewport() !== viewport) {
+                this.pageBuilder.toggleViewport(viewport);
+            }
+        } finally {
+            this.applying = false;
+        }
+        // other modules (CMS Widget previews) size their content from this
+        events.trigger('stage:viewportWidthChangeAfter', {width: width});
+    };
+
+    /**
+     * Width typed in the field
+     */
+    Picker.prototype.applyCustom = function () {
+        var width = parseInt(this.customValue(), 10);
+
+        if (width >= MIN_WIDTH && width <= MAX_WIDTH) {
+            this.setWidth(width);
+            this.customValue('');
+        }
+    };
+
+    /**
+     * @param {Object} data
+     * @param {KeyboardEvent} event
+     * @returns {Boolean} true to let the browser handle the key
+     */
+    Picker.prototype.onCustomKey = function (data, event) {
+        if (event.key === 'Enter') {
+            this.applyCustom();
+
+            return false;
+        }
+
+        return true;
+    };
+
+    Picker.prototype.reset = function () {
+        this.setWidth(0);
+    };
+
+    return Picker;
+});

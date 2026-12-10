@@ -1,0 +1,21 @@
+<render args="mageosViewportPreviousTemplate"></render>
+<span class="mageos-pbv"
+      data-bind="with: mageosViewportPicker, mageosPbvStage: mageosViewportPicker.width"
+      attr="title: $t('Only changes how wide the stage is. It does not change what is saved.')">
+    <label class="mageos-pbv-label" data-bind="attr: {for: 'mageos-pbv-select-' + $parent.id}, text: $t('Width')"></label>
+    <select class="mageos-pbv-select"
+            data-bind="attr: {id: 'mageos-pbv-select-' + $parent.id},
+                options: options,
+                optionsText: 'label',
+                optionsValue: 'value',
+                value: selected,
+                valueAllowUnset: true"></select>
+    <input type="number" class="mageos-pbv-input" inputmode="numeric"
+           data-bind="attr: {min: minWidth, max: maxWidth, step: 10, placeholder: $t('px'), title: $t('Type a width in px and press Enter')},
+                textInput: customValue,
+                event: {keydown: onCustomKey, change: applyCustom}"/>
+    <button type="button" class="mageos-pbv-reset"
+            data-bind="visible: width,
+                click: reset,
+                attr: {title: $t('Back to the Page Builder default'), 'aria-label': $t('Back to the Page Builder default')}">&times;</button>
+</span>

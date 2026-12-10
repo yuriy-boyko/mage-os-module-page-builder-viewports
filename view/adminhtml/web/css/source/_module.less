@@ -1,0 +1,107 @@
+//  Stage canvas at the width chosen in the width picker. Same selectors as Page Builder's own mobile rule
+//  (_mobile-viewport.less), doubled class so it wins over it.
+.pagebuilder-stage-wrapper.mageos-pbv-custom.mageos-pbv-custom {
+    &.stage-content-snapshot,
+    &.stage-full-screen {
+        .pagebuilder-stage {
+            .pagebuilder-canvas {
+                left: 50%;
+                margin: 0;
+                max-width: 100%;
+                transform: translateX(-50%);
+                width: var(--mageos-pbv-width);
+            }
+        }
+    }
+}
+
+//  Width picker in the stage header, next to the viewport buttons
+@mageos-pbv-chevron: "data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6' viewBox='0 0 10 6'%3E%3Cpath d='M1 1l4 4 4-4' fill='none' stroke='%23ffffff' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E";
+
+.pagebuilder-stage-wrapper .mageos-pbv {
+    align-items: center;
+    align-self: center;
+    border-left: 1px solid rgba(255, 255, 255, .15);
+    display: inline-flex;
+    gap: 10px;
+    margin-left: 16px;
+    padding-left: 16px;
+    vertical-align: middle;
+
+    .mageos-pbv-label {
+        color: #c4c1bd;
+        cursor: pointer;
+        font-size: 1.1rem;
+        font-weight: 600;
+        letter-spacing: .06em;
+        margin: 0;
+        text-transform: uppercase;
+        white-space: nowrap;
+    }
+
+    .mageos-pbv-select,
+    .mageos-pbv-input {
+        background-color: rgba(255, 255, 255, .08);
+        border: 1px solid rgba(255, 255, 255, .28);
+        border-radius: 3px;
+        box-shadow: none;
+        color: #ffffff;
+        font-size: 1.3rem;
+        height: 33px;
+        line-height: 1.2;
+
+        &:focus {
+            border-color: #ffffff;
+            box-shadow: none;
+            outline: 0;
+        }
+    }
+
+    .mageos-pbv-select {
+        -moz-appearance: none;
+        -webkit-appearance: none;
+        appearance: none;
+        background-image: url("@{mageos-pbv-chevron}");
+        background-position: right 11px center;
+        background-repeat: no-repeat;
+        cursor: pointer;
+        max-width: 240px;
+        padding: 0 32px 0 12px;
+
+        option {
+            background: #2b2a28;
+            color: #ffffff;
+        }
+    }
+
+    .mageos-pbv-input {
+        -moz-appearance: textfield;
+        padding: 0 8px;
+        width: 72px;
+
+        &::-webkit-inner-spin-button,
+        &::-webkit-outer-spin-button {
+            -webkit-appearance: none;
+            margin: 0;
+        }
+
+        &::placeholder {
+            color: #8d8a86;
+        }
+    }
+
+    .mageos-pbv-reset {
+        background: none;
+        border: 0;
+        color: #c4c1bd;
+        cursor: pointer;
+        font-size: 2.2rem;
+        line-height: 1;
+        padding: 0 4px;
+
+        &:hover,
+        &:focus {
+            color: #ffffff;
+        }
+    }
+}

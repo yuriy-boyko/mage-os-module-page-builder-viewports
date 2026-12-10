@@ -1,0 +1,17 @@
+<?xml version="1.0"?>
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="urn:magento:module:Magento_Store:etc/config.xsd">
+    <default>
+        <cms>
+            <pagebuilder_viewports>
+                <presets><![CDATA[Desktop wide|1920
+Desktop|1536
+Laptop|1280
+Tablet landscape|1024
+Tablet portrait|768
+Mobile large|430
+Mobile|390
+Mobile small|360]]></presets>
+            </pagebuilder_viewports>
+        </cms>
+    </default>
+</config>

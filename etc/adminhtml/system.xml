@@ -1,0 +1,14 @@
+<?xml version="1.0"?>
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="urn:magento:module:Magento_Config:etc/system_file.xsd">
+    <system>
+        <section id="cms">
+            <group id="pagebuilder_viewports" translate="label" type="text" sortOrder="25" showInDefault="1">
+                <label>Page Builder Preview Widths</label>
+                <field id="presets" translate="label comment" type="textarea" sortOrder="10" showInDefault="1">
+                    <label>Width Presets</label>
+                    <comment><![CDATA[One preset per line, as <code>Label|width in px</code>, shown in the viewport list of the Page Builder stage. Widths from 240 to 3840 px; other lines are ignored. Widths up to 767 px show Page Builder's mobile view, wider ones its desktop view. The widths only change how the stage looks, nothing is saved in the content.]]></comment>
+                </field>
+            </group>
+        </section>
+    </system>
+</config>
