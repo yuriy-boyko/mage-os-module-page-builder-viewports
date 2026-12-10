@@ -30,6 +30,16 @@ define([
     }
 
     /**
+     * @param {HTMLElement|null} row element with data-content-type="row"
+     * @returns {Boolean} whether the row spans the whole canvas (full-width or full-bleed appearance)
+     */
+    function isFullWidthRow(row) {
+        var appearance = row ? row.getAttribute('data-appearance') : null;
+
+        return appearance === 'full-width' || appearance === 'full-bleed';
+    }
+
+    /**
      * Width the stage itself takes around the content of a full-width or full-bleed row: the frame of the canvas, of
      * the row (affordance) and of the element. The canvas is made that much wider, so the content has the chosen
      * width, like the page on the storefront. Measured from the stage, not assumed, because it depends on the Page
@@ -48,8 +58,10 @@ define([
         for (i = 0; i < widgets.length; i++) {
             item = widgets[i].closest('.pagebuilder-content-type') || widgets[i];
             row = item.closest('.pagebuilder-affordance-row');
-            // an element placed directly in the row (not in columns, which add frames of their own)
-            if (row && canvas && row.clientWidth && !item.closest('[data-content-type="column-group"]')) {
+            // an element placed directly in the row (not in columns, which add frames of their own), in a full-width
+            // or full-bleed row: a contained row has a maximum width, so it gives a wrong frame on a wide canvas
+            if (row && canvas && row.clientWidth && !item.closest('[data-content-type="column-group"]')
+                && isFullWidthRow(item.closest('[data-content-type="row"]'))) {
                 return Math.round(canvas.getBoundingClientRect().width - row.clientWidth + borderWidth(item));
             }
         }
