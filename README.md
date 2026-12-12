@@ -3,6 +3,17 @@
 More preview widths for the Page Builder stage. **Preview only**: it does not change the saved content and does not
 add Page Builder viewports (no per-size styles, no "hide on tablet").
 
+## Compatibility
+| | |
+|---|---|
+| Magento Open Source | 2.4.7 to 2.4.9, and the Mage-OS releases based on them |
+| PHP | 8.2 to 8.5 |
+| Where | Admin only (the Page Builder stage); nothing changes on the storefront, so Hyvä, Luma and headless stores are all fine |
+| Optional | `mage-os/module-page-builder-widget` 2.0: its CMS Widget previews follow the chosen width |
+
+Developed and tested on Magento Open Source 2.4.9 with PHP 8.5; the other versions are checked by CI (compile, coding
+standard, PHPStan, unit tests).
+
 ## What it does
 - Adds a **Width** list to the stage header (after the Desktop/Mobile buttons) with the configured presets, a field for
   any width (240–3840 px, confirm with Enter) and a **×** button that goes back to the default desktop view.
@@ -38,14 +49,36 @@ Mobile 390, Mobile small 360.
   `stage:viewportWidthChangeAfter` whenever the width changes.
 
 ## Integration with MageOS_PageBuilderWidget
-The CMS Widget previews are rendered in iframes. To follow the chosen width, the fork of `module-page-builder-widget`
+The CMS Widget previews are rendered in iframes. To follow the chosen width, `mage-os/module-page-builder-widget` 2.0
 reads `viewportWidth` in `preview/frame.js` and listens to `stage:viewportWidthChangeAfter` in
-`content-type/widget/preview.js`. Without that version the module still works, but the widget iframes stay at 767 px
+`content-type/widget/preview.js`. With an older version the module still works, but the widget iframes stay at 767 px
 below 768 px.
 
-## Installation and notes
-- `bin/magento setup:upgrade`, `setup:di:compile`, `cache:flush`.
-- In developer mode, if the picker or its styles do not appear, delete
-  `pub/static/adminhtml/*/*/*/requirejs-config.js` and `css/styles.css`, then reload the admin page with the browser
-  cache bypassed.
-- Tests: `vendor/bin/phpunit app/code/MageOS/PageBuilderViewports/Test/Unit`.
+## Installation
+```
+composer require mage-os/module-page-builder-viewports
+bin/magento module:enable MageOS_PageBuilderViewports
+bin/magento setup:upgrade
+bin/magento cache:flush
+```
+In production mode also run `bin/magento setup:di:compile` and `bin/magento setup:static-content:deploy`.
+
+## Troubleshooting
+- **The Width list is not in the stage header.** The browser or the store still serves the old admin scripts. In
+  developer mode delete `pub/static/adminhtml/*/*/*/requirejs-config.js` and `css/styles.css` (or the whole
+  `pub/static/adminhtml` and `var/view_preprocessed`), then reload the admin page with the browser cache bypassed. In
+  production mode deploy the static content again.
+- **A width is chosen but the stage keeps its old width.** Same cause: an old `styles.css` without the module's
+  styles. Clear it as above.
+- **The content looks about 32 px wider than the chosen width.** The row is a contained row; see "Known limits".
+- **The CMS Widget previews stay narrow.** They follow the width only with `mage-os/module-page-builder-widget` 2.0.
+
+## Tests
+In a store: `vendor/bin/phpunit -c dev/tests/unit/phpunit.xml.dist vendor/mage-os/module-page-builder-viewports/Test/Unit`.
+On their own: `composer install` in the module folder, then `vendor/bin/phpunit` (and `vendor/bin/phpstan`,
+`vendor/bin/phpcs` for the checks CI runs).
+
+## Changelog, security and license
+- Changes: [CHANGELOG](CHANGELOG.md)
+- Reporting a vulnerability: [SECURITY](SECURITY.md)
+- License: [OSL-3.0](LICENSE)

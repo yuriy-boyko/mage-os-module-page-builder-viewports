@@ -13,7 +13,7 @@
     <input type="number" class="mageos-pbv-input" inputmode="numeric"
            data-bind="attr: {min: minWidth, max: maxWidth, step: 10, placeholder: $t('px'), title: $t('Type a width in px and press Enter')},
                 textInput: customValue,
-                event: {keydown: onCustomKey, change: applyCustom}"/>
+                event: {keydown: onCustomKey, change: applyCustom}">
     <button type="button" class="mageos-pbv-reset"
             data-bind="visible: width,
                 click: reset,

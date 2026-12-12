@@ -14,11 +14,18 @@ class PresetsProvider
     public const MIN_WIDTH = 240;
     public const MAX_WIDTH = 3840;
 
+    /**
+     * Constructor
+     *
+     * @param ScopeConfigInterface $scopeConfig
+     */
     public function __construct(private readonly ScopeConfigInterface $scopeConfig)
     {
     }
 
     /**
+     * The width presets of the configuration
+     *
      * Valid presets in the order they are written. A line is ignored when it has no label, when the width is not a
      * whole number between MIN_WIDTH and MAX_WIDTH, or when the same width is already listed.
      *

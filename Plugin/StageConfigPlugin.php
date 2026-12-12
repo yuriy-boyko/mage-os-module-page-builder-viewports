@@ -11,13 +11,20 @@ use Magento\PageBuilder\Model\Stage\Config;
  */
 class StageConfigPlugin
 {
+    /**
+     * Constructor
+     *
+     * @param PresetsProvider $presets
+     */
     public function __construct(private readonly PresetsProvider $presets)
     {
     }
 
     /**
+     * Adds the width presets and their limits to the Page Builder stage config
+     *
      * @param Config $subject
-     * @param array<string, mixed> $result
+     * @param array<string,mixed> $result
      * @return array<string, mixed>
      */
     public function afterGetConfig(Config $subject, array $result): array
