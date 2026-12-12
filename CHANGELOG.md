@@ -15,8 +15,8 @@ All notable changes to this module are documented in this file. The format is ba
 - Presets in Stores > Configuration > General > Content Management > Page Builder Preview Widths.
 - CMS Widget previews of `mage-os/module-page-builder-widget` 2.0 follow the chosen width.
 - CI (`.github/workflows/check-extension.yaml`): the check-extension workflow of `graycoreio/github-actions-magento2`
-  on the supported Magento and Mage-OS versions and on the lowest allowed one (Magento 2.4.7, PHP 8.2), PHPStan level
-  8 and `composer audit`; Dependabot for Composer and the actions.
+  on the supported Magento and Mage-OS versions and on the lowest allowed one (Magento 2.4.7-p10, the latest patch
+  of 2.4.7, with PHP 8.2), PHPStan level 8 and `composer audit`; Dependabot for Composer and the actions.
 - `LICENSE` (OSL-3.0), `SECURITY.md`, `phpstan.neon`, `phpcs.xml.dist`, `phpunit.xml.dist`, `.gitattributes`.
 - Requires Magento 2.4.7 or later and PHP 8.2 or later.
 

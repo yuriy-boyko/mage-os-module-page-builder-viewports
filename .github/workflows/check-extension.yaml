@@ -32,7 +32,7 @@ jobs:
         with:
           project: magento-open-source
           kind: custom
-          custom_versions: 'magento/project-community-edition:2.4.7'
+          custom_versions: 'magento/project-community-edition:2.4.7-p10'
       - name: Pin the matrix to the lowest PHP version composer.json allows
         id: lowest
         env:
