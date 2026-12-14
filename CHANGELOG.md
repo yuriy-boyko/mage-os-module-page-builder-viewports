@@ -19,6 +19,8 @@ All notable changes to this module are documented in this file. The format is ba
   of 2.4.7, with PHP 8.2), PHPStan level 8 and `composer audit`; Dependabot for Composer and the actions.
 - `LICENSE` (OSL-3.0), `SECURITY.md`, `phpstan.neon`, `phpcs.xml.dist`, `phpunit.xml.dist`, `.gitattributes`.
 - Requires Magento 2.4.7 or later and PHP 8.2 or later.
+- The width picker has its own light surface with dark text, readable on the dark stage header of `Magento/backend`
+  and on the light one of the Mage-OS admin theme.
 
 [Unreleased]: https://github.com/yuriy-boyko/mage-os-module-page-builder-viewports/compare/0.1.0...HEAD
 [0.1.0]: https://github.com/yuriy-boyko/mage-os-module-page-builder-viewports/releases/tag/0.1.0
