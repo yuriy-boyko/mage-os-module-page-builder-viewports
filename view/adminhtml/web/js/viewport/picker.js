@@ -73,14 +73,18 @@ define([
     }
 
     /**
-     * Measures the frame again (it changes when the frames are hidden or shown). Without a CMS Widget to measure from,
-     * the style sheet's default for the current frames is used.
+     * Measures the frame again (it changes when the frames are hidden or shown). Without a CMS Widget to measure from:
+     * no frame while the frames are hidden ('Hide element frames' of mage-os/module-page-builder-widget), otherwise the
+     * style sheet's default.
      *
      * @param {HTMLElement} wrapper stage wrapper
      */
     function updateChrome(wrapper) {
         var chrome = measureChrome(wrapper);
 
+        if (chrome === null && wrapper.classList.contains('mageos-pbw-frameless')) {
+            chrome = 0;
+        }
         if (chrome !== null) {
             wrapper.style.setProperty('--mageos-pbv-chrome', chrome + 'px');
         } else {
