@@ -6,6 +6,14 @@ All notable changes to this module are documented in this file. The format is ba
 
 ## [Unreleased]
 
+### Added
+- The width picker measures the stage frame again when the "Hide element frames" button of
+  `mage-os/module-page-builder-widget` hides or shows the frames (event `stage:framesHiddenChangeAfter`), so the content
+  keeps exactly the chosen width.
+
+### Changed
+- The stage header is aligned to the left instead of centered, so the controls added to it fit.
+
 ## [0.1.0] - 2026-12-12
 
 ### Added

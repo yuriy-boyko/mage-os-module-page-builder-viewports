@@ -24,6 +24,7 @@ standard, PHPStan, unit tests).
 - Up to 767 px (Page Builder's mobile maximum) the stage switches to Page Builder's *mobile* viewport, wider widths use
   *desktop*. Page Builder's real media queries and per-viewport styles therefore keep working.
 - Page Builder's own Desktop and Mobile buttons reset the picker.
+- The stage header is aligned to the left instead of centered, so the added controls fit.
 
 ## Known limits
 - Contained rows have almost no frame, so they are about 32 px wider than the chosen width.
@@ -46,12 +47,15 @@ Mobile 390, Mobile small 360.
   "Preview widgets as" store selector) and appends the picker, so both can coexist. The module is loaded after
   `MageOS_PageBuilderWidget` (see `etc/module.xml`) so that its mixin is applied last.
 - `js/viewport/picker.js` holds the state. It sets the config value `viewportWidth` and triggers the event
-  `stage:viewportWidthChangeAfter` whenever the width changes.
+  `stage:viewportWidthChangeAfter` whenever the width changes. When the "Hide element frames" button of
+  `mage-os/module-page-builder-widget` triggers `stage:framesHiddenChangeAfter`, it measures the stage frame again
+  (0 px while the frames are hidden).
 
 ## Integration with MageOS_PageBuilderWidget
 The CMS Widget previews are rendered in iframes. To follow the chosen width, `mage-os/module-page-builder-widget` 2.0
 reads `viewportWidth` in `preview/frame.js` and listens to `stage:viewportWidthChangeAfter` in
-`content-type/widget/preview.js`. With an older version the module still works, but the widget iframes stay at 767 px
+`content-type/widget/preview.js`. Its "Hide element frames" button hides the stage frames; the width picker then
+measures the frame again, so the content keeps exactly the chosen width. With an older version the module still works, but the widget iframes stay at 767 px
 below 768 px.
 
 ## Installation

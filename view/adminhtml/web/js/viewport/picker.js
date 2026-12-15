@@ -6,6 +6,9 @@
  * at that width and nothing new is stored in the content. Page Builder's own Desktop and Mobile buttons reset the
  * picker. The chosen width is also published as config "viewportWidth" and the event
  * "stage:viewportWidthChangeAfter", so content that renders itself (the CMS Widget previews) can follow it.
+ *
+ * When the stage frames are hidden or shown ("Hide element frames" of mage-os/module-page-builder-widget, event
+ * "stage:framesHiddenChangeAfter"), the frame around the content is measured again so it keeps the chosen width.
  */
 define([
     'knockout',
@@ -70,6 +73,22 @@ define([
     }
 
     /**
+     * Measures the frame again (it changes when the frames are hidden or shown). Without a CMS Widget to measure from,
+     * the style sheet's default for the current frames is used.
+     *
+     * @param {HTMLElement} wrapper stage wrapper
+     */
+    function updateChrome(wrapper) {
+        var chrome = measureChrome(wrapper);
+
+        if (chrome !== null) {
+            wrapper.style.setProperty('--mageos-pbv-chrome', chrome + 'px');
+        } else {
+            wrapper.style.removeProperty('--mageos-pbv-chrome');
+        }
+    }
+
+    /**
      * Puts the chosen width on the stage wrapper: the style sheet reads it from a CSS variable
      */
     ko.bindingHandlers.mageosPbvStage = {
@@ -79,8 +98,7 @@ define([
          */
         update: function (element, valueAccessor) {
             var width = parseInt(ko.unwrap(valueAccessor()), 10) || 0,
-                wrapper = element.closest('.pagebuilder-stage-wrapper'),
-                chrome;
+                wrapper = element.closest('.pagebuilder-stage-wrapper');
 
             if (!wrapper) {
                 return;
@@ -88,15 +106,17 @@ define([
             wrapper.classList.toggle('mageos-pbv-custom', width > 0);
             if (width > 0) {
                 wrapper.style.setProperty('--mageos-pbv-width', width + 'px');
-                chrome = measureChrome(wrapper);
-                if (chrome !== null) {
-                    wrapper.style.setProperty('--mageos-pbv-chrome', chrome + 'px');
-                }
+                updateChrome(wrapper);
             } else {
                 wrapper.style.removeProperty('--mageos-pbv-width');
             }
         }
     };
+
+    // stage frames hidden or shown (mage-os/module-page-builder-widget): measure the frame again, after the change
+    events.on('stage:framesHiddenChangeAfter', function () {
+        document.querySelectorAll('.pagebuilder-stage-wrapper.mageos-pbv-custom').forEach(updateChrome);
+    });
 
     /**
      * @param {*} presets from the stage configuration

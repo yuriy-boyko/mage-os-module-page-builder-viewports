@@ -31,6 +31,16 @@
             }
         }
     }
+
+    //  frames hidden ("Hide element frames" of mage-os/module-page-builder-widget): the content is as wide as the canvas
+    &.mageos-pbw-frameless .pagebuilder-stage .pagebuilder-canvas {
+        width: calc(var(--mageos-pbv-width) + var(--mageos-pbv-chrome, 0px));
+    }
+}
+
+//  Stage header from the left: the selectors added next to the viewport buttons make it too wide to be centered
+.pagebuilder-stage-wrapper .pagebuilder-header {
+    justify-content: left;
 }
 
 //  Header buttons container: lets the selectors next to the viewport buttons be centered vertically
