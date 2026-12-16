@@ -6,6 +6,8 @@ All notable changes to this module are documented in this file. The format is ba
 
 ## [Unreleased]
 
+## [0.1.1] - 2026-12-16
+
 ### Added
 - The width picker measures the stage frame again when the "Hide element frames" button of
   `mage-os/module-page-builder-widget` hides or shows the frames (event `stage:framesHiddenChangeAfter`), so the content
@@ -30,5 +32,6 @@ All notable changes to this module are documented in this file. The format is ba
 - The width picker has its own light surface with dark text, readable on the dark stage header of `Magento/backend`
   and on the light one of the Mage-OS admin theme.
 
-[Unreleased]: https://github.com/yuriy-boyko/mage-os-module-page-builder-viewports/compare/0.1.0...HEAD
+[Unreleased]: https://github.com/yuriy-boyko/mage-os-module-page-builder-viewports/compare/0.1.1...HEAD
+[0.1.1]: https://github.com/yuriy-boyko/mage-os-module-page-builder-viewports/compare/0.1.0...0.1.1
 [0.1.0]: https://github.com/yuriy-boyko/mage-os-module-page-builder-viewports/releases/tag/0.1.0
