@@ -4,7 +4,8 @@
     <default>
         <cms>
             <pagebuilder_viewports>
-                <presets><![CDATA[Desktop wide|1920
+                <presets><![CDATA[Desktop large|2560
+Desktop wide|1920
 Desktop|1536
 Laptop|1280
 Tablet landscape|1024

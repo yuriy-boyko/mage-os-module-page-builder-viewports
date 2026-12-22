@@ -6,4 +6,8 @@
     <arg name="extensions" value="php,phtml"/>
     <arg value="sp"/>
     <rule ref="Magento2"/>
+    <!-- a field comment is the key of its translation, so it can't be split over lines -->
+    <rule ref="Generic.Files.LineLength">
+        <exclude-pattern>etc/adminhtml/system\.xml</exclude-pattern>
+    </rule>
 </ruleset>

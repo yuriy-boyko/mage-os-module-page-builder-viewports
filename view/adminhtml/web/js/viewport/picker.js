@@ -18,7 +18,7 @@ define([
 ], function (ko, $t, Config, events) {
     'use strict';
 
-    var MIN_WIDTH = 240,
+    var MIN_WIDTH = 320,
         MAX_WIDTH = 3840,
         DEFAULT_MOBILE_MAX = 767;
 
@@ -155,6 +155,11 @@ define([
         this.maxWidth = MAX_WIDTH;
         this.width = ko.observable(0);
         this.customValue = ko.observable('');
+        // message under the field while the width typed in it is out of range
+        this.customError = ko.observable('');
+        this.customValue.subscribe(function () {
+            self.customError('');
+        });
         this.applying = false;
 
         this.options = ko.pureComputed(function () {
@@ -191,7 +196,11 @@ define([
 
         // Page Builder's own Desktop / Mobile buttons: back to its normal sizes
         events.on('stage:' + pageBuilder.id + ':viewportChangeAfter', function () {
-            if (!self.applying && self.width()) {
+            if (self.applying) {
+                return;
+            }
+            self.customValue('');
+            if (self.width()) {
                 self.width(0);
                 Config.setConfig({viewportWidth: 0});
                 events.trigger('stage:viewportWidthChangeAfter', {width: 0});
@@ -220,6 +229,7 @@ define([
         if (width && (width < MIN_WIDTH || width > MAX_WIDTH)) {
             return;
         }
+        this.customValue('');
         this.applying = true;
         try {
             this.width(width);
@@ -238,15 +248,20 @@ define([
     };
 
     /**
-     * Width typed in the field
+     * Width typed in the field; out of range it stays in the field, with a message
      */
     Picker.prototype.applyCustom = function () {
         var width = parseInt(this.customValue(), 10);
 
-        if (width >= MIN_WIDTH && width <= MAX_WIDTH) {
-            this.setWidth(width);
-            this.customValue('');
+        if (isNaN(width)) {
+            return;
         }
+        if (width < MIN_WIDTH || width > MAX_WIDTH) {
+            this.customError($t('Enter a width from %1 to %2 px.').replace('%1', MIN_WIDTH).replace('%2', MAX_WIDTH));
+
+            return;
+        }
+        this.setWidth(width);
     };
 
     /**

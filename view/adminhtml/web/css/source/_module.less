@@ -12,6 +12,7 @@
 @mageos-pbv-focus__border-color: #007bdb;
 @mageos-pbv-label__color: #666;
 @mageos-pbv-placeholder__color: #767676;
+@mageos-pbv-error__color: #e22626;
 @mageos-pbv-chevron: 'data:image/svg+xml;charset=utf-8,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 width=%2710%27 height=%276%27 viewBox=%270 0 10 6%27%3E%3Cpath d=%27M1 1l4 4 4-4%27 fill=%27none%27 stroke=%27%23303030%27 stroke-width=%271.6%27 stroke-linecap=%27round%27 stroke-linejoin=%27round%27/%3E%3C/svg%3E';
 
 //  Stage canvas at the width chosen in the width picker. Same selectors as Page Builder's own mobile rule
@@ -20,15 +21,31 @@
     &.stage-content-snapshot,
     &.stage-full-screen {
         .pagebuilder-stage {
+            //  a width wider than the stage is scrolled to, not cut to the stage, because content that renders itself (the
+            //  CMS Widget previews) has the chosen width and the canvas must have it too
+            overflow-x: auto;
+
             .pagebuilder-canvas {
-                left: 50%;
-                margin: 0;
-                max-width: 100%;
-                transform: translateX(-50%);
+                left: 0;
+                margin: 0 auto;
+                max-width: none;
+                //  the Mage-OS admin theme pads the canvas, which would make the content narrower than chosen
+                padding-left: 0;
+                padding-right: 0;
+                transform: none;
                 //  the stage frames each full-width or full-bleed row; the picker measures that frame (--mageos-pbv-chrome,
                 //  34px until it has) so the content inside it has the width chosen, like the page on the storefront
                 width: calc(var(--mageos-pbv-width) + var(--mageos-pbv-chrome, 34px));
             }
+        }
+    }
+
+    //  Page Builder gives the full screen stage the height of the window. With the sideways scrolling above it would then
+    //  also scroll vertically, next to the scrollbar of the wrapper, so it gets the height of its content.
+    &.stage-full-screen.stage-full-screen {
+        .pagebuilder-stage {
+            height: auto;
+            min-height: 100%;
         }
     }
 }
@@ -44,6 +61,59 @@
     display: flex;
 }
 
+//  Header on one line when there is room, on more lines when there is not: Page Builder places the template buttons over
+//  the right end of the header, where they would cover the selectors. Doubled class so it wins over the admin theme.
+.pagebuilder-stage-wrapper .pagebuilder-header.pagebuilder-header {
+    flex-wrap: wrap;
+    height: auto;
+    row-gap: 8px;
+
+    .viewport-buttons {
+        flex-wrap: wrap;
+        row-gap: 8px;
+    }
+
+    .template-buttons {
+        margin-left: auto;
+        position: static;
+    }
+}
+
+//  Too narrow for one line: the buttons stay on the first one, with the template buttons, and the selectors go to the last
+@media only screen and (max-width: 1750px) {
+    .pagebuilder-stage-wrapper .pagebuilder-header.pagebuilder-header {
+        column-gap: 8px;
+
+        .viewport-buttons {
+            display: contents;
+        }
+
+        .template-buttons {
+            order: 1;
+        }
+
+        //  ends the first line
+        &::after {
+            content: '';
+            flex-basis: 100%;
+            order: 1;
+        }
+
+        .mageos-pbv {
+            flex: 1 1 280px;
+            margin-left: 0;
+            max-width: max-content;
+            min-width: 0;
+            order: 2;
+
+            .mageos-pbv-select {
+                flex: 1 1 auto;
+                min-width: 0;
+            }
+        }
+    }
+}
+
 //  Width picker in the stage header, next to the viewport buttons
 .pagebuilder-stage-wrapper .mageos-pbv {
     align-items: center;
@@ -55,6 +125,7 @@
     gap: 10px;
     margin-left: 16px;
     padding: 3px 6px 3px 12px;
+    position: relative;
 
     .mageos-pbv-label {
         color: @mageos-pbv-label__color;
@@ -131,6 +202,27 @@
         &:focus {
             background: none;
             color: @mageos-pbv__color;
+        }
+    }
+
+    //  under the picker, over the stage, so the header keeps its height
+    .mageos-pbv-error {
+        background: @mageos-pbv__background;
+        border: 1px solid @mageos-pbv-error__color;
+        border-radius: 3px;
+        color: @mageos-pbv-error__color;
+        display: none;
+        font-size: 1.3rem;
+        line-height: 1.4;
+        margin-top: 4px;
+        padding: 6px 10px;
+        position: absolute;
+        right: 0;
+        top: 100%;
+        white-space: nowrap;
+
+        &.mageos-pbv-error-visible {
+            display: block;
         }
     }
 }

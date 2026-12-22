@@ -35,6 +35,14 @@ class PresetsProviderTest extends TestCase
         );
     }
 
+    public function testKeepsOnlyWidthsWithinTheLimits(): void
+    {
+        $this->assertSame(
+            [['label' => 'Min', 'width' => 320], ['label' => 'Max', 'width' => 3840]],
+            $this->provider("Below|319\nMin|320\nMax|3840\nAbove|3841")->getPresets()
+        );
+    }
+
     public function testEmptyValueGivesNoPresets(): void
     {
         $this->assertSame([], $this->provider(null)->getPresets());

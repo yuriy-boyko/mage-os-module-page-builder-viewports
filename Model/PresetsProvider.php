@@ -11,7 +11,7 @@ use Magento\Framework\App\Config\ScopeConfigInterface;
 class PresetsProvider
 {
     public const XML_PATH_PRESETS = 'cms/pagebuilder_viewports/presets';
-    public const MIN_WIDTH = 240;
+    public const MIN_WIDTH = 320;
     public const MAX_WIDTH = 3840;
 
     /**

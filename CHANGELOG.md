@@ -6,6 +6,21 @@ All notable changes to this module are documented in this file. The format is ba
 
 ## [Unreleased]
 
+### Added
+- A message under the width field when the typed width is out of range (320 to 3840 px). It was ignored silently.
+- Translations of the "Page Builder Preview Widths" setting.
+- Default preset "Desktop large" (2560 px). Presets already saved in a store do not change.
+
+### Changed
+- The smallest width is 320 px instead of 240 px, which no common phone needs. Presets below 320 px are ignored.
+
+### Fixed
+- On narrower screens the template buttons of the stage header covered the width picker. The header now wraps.
+- A width wider than the stage cut off the CMS Widget previews. The canvas now has the chosen width and the stage
+  scrolls sideways.
+- With the Mage-OS admin theme (M137) the content was narrower than the chosen width, because the theme pads the stage
+  canvas.
+
 ## [0.1.1] - 2026-12-16
 
 ### Added

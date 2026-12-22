@@ -16,18 +16,24 @@ standard, PHPStan, unit tests).
 
 ## What it does
 - Adds a **Width** list to the stage header (after the Desktop/Mobile buttons) with the configured presets, a field for
-  any width (240–3840 px, confirm with Enter) and a **×** button that goes back to the default desktop view.
+  any width (320–3840 px, confirm with Enter; a message shows when the width is out of range) and a **×** button that
+  goes back to the default desktop view.
+- A width wider than the stage is not cut off: the stage scrolls sideways (Shift + mouse wheel, a trackpad, or the
+  scrollbar at the end of the content).
 - The canvas width comes from a CSS variable (`--mageos-pbv-width`) instead of Page Builder's hard-coded 768 px. The
   canvas is made wider by the frame the stage draws around full-width and full-bleed rows (`--mageos-pbv-chrome`,
   about 34 px), so the content of such a row has exactly the chosen width, like the page on the storefront. The frame
   is measured from the stage when a width is chosen, not hard-coded (34 px is only the fallback).
 - Up to 767 px (Page Builder's mobile maximum) the stage switches to Page Builder's *mobile* viewport, wider widths use
   *desktop*. Page Builder's real media queries and per-viewport styles therefore keep working.
-- Page Builder's own Desktop and Mobile buttons reset the picker.
-- The stage header is aligned to the left instead of centered, so the added controls fit.
+- Page Builder's own Desktop and Mobile buttons reset the picker. Page Builder disables the button of the active view, so
+  use **×** to go back from a desktop width to the default.
+- The stage header is aligned to the left instead of centered, so the added controls fit. In a window up to 1750 px wide
+  the selectors move to a second line.
 
 ## Known limits
-- Contained rows have almost no frame, so they are about 32 px wider than the chosen width.
+- Contained rows keep the maximum width the stage gives them, so on wide widths their content can be narrower than the
+  chosen width (for example 1248 px at 1280 px while the element frames are shown).
 - CMS Widgets in columns (row > column group > column line > column) are laid out by the CMS Widget previews at the
   width they have on the storefront (the share of their column in the chosen page width) and shown scaled down to fit
   the narrower element, so text wraps like on the storefront but looks smaller. Page Builder does not let a column
@@ -37,8 +43,8 @@ standard, PHPStan, unit tests).
 ## Configuration
 Stores → Configuration → General → Content Management → **Page Builder Preview Widths**
 (`cms/pagebuilder_viewports/presets`): one preset per line, `Label|width in px`. Invalid or duplicate lines are ignored.
-Default: Desktop wide 1920, Desktop 1536, Laptop 1280, Tablet landscape 1024, Tablet portrait 768, Mobile large 430,
-Mobile 390, Mobile small 360.
+Default: Desktop large 2560, Desktop wide 1920, Desktop 1536, Laptop 1280, Tablet landscape 1024, Tablet portrait 768,
+Mobile large 430, Mobile 390, Mobile small 360.
 
 ## How it works
 - `Plugin\StageConfigPlugin` adds the presets to Page Builder's JS config (`mageosViewportPresets`).
@@ -74,7 +80,7 @@ In production mode also run `bin/magento setup:di:compile` and `bin/magento setu
   production mode deploy the static content again.
 - **A width is chosen but the stage keeps its old width.** Same cause: an old `styles.css` without the module's
   styles. Clear it as above.
-- **The content looks about 32 px wider than the chosen width.** The row is a contained row; see "Known limits".
+- **The content is narrower than a wide chosen width.** The row is a contained row; see "Known limits".
 - **The CMS Widget previews stay narrow.** They follow the width only with `mage-os/module-page-builder-widget` 2.0.
 
 ## Tests

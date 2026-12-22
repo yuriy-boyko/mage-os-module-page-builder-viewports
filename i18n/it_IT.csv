@@ -5,3 +5,7 @@
 "Type a width in px and press Enter","Scrivi una larghezza in px e premi Invio"
 "Back to the Page Builder default","Torna al predefinito di Page Builder"
 "Only changes how wide the stage is. It does not change what is saved.","Cambia solo la larghezza dello stage. Non cambia ciò che viene salvato."
+"Enter a width from %1 to %2 px.","Inserisci una larghezza da %1 a %2 px."
+"Page Builder Preview Widths","Larghezze di anteprima di Page Builder"
+"Width Presets","Larghezze predefinite"
+"One preset per line, as <code>Label|width in px</code>, shown in the viewport list of the Page Builder stage. Widths from 320 to 3840 px; other lines are ignored. Widths up to 767 px show Page Builder's mobile view, wider ones its desktop view. The widths only change how the stage looks, nothing is saved in the content.","Una larghezza per riga, nel formato <code>Etichetta|larghezza in px</code>, mostrata nell'elenco delle larghezze dello stage di Page Builder. Larghezze da 320 a 3840 px; le altre righe vengono ignorate. Le larghezze fino a 767 px mostrano la vista mobile di Page Builder, quelle maggiori la vista desktop. Le larghezze cambiano solo l'aspetto dello stage, nel contenuto non viene salvato nulla."

@@ -11,11 +11,14 @@
                 value: selected,
                 valueAllowUnset: true"></select>
     <input type="number" class="mageos-pbv-input" inputmode="numeric"
-           data-bind="attr: {min: minWidth, max: maxWidth, step: 10, placeholder: $t('px'), title: $t('Type a width in px and press Enter')},
+           data-bind="attr: {min: minWidth, max: maxWidth, step: 10, placeholder: $t('px'), title: $t('Type a width in px and press Enter'),
+                    'aria-invalid': customError() ? 'true' : 'false', 'aria-describedby': 'mageos-pbv-error-' + $parent.id},
                 textInput: customValue,
                 event: {keydown: onCustomKey, change: applyCustom}">
     <button type="button" class="mageos-pbv-reset"
             data-bind="visible: width,
                 click: reset,
                 attr: {title: $t('Back to the Page Builder default'), 'aria-label': $t('Back to the Page Builder default')}">&times;</button>
+    <span class="mageos-pbv-error" role="alert"
+          data-bind="attr: {id: 'mageos-pbv-error-' + $parent.id}, css: {'mageos-pbv-error-visible': customError}, text: customError"></span>
 </span>
