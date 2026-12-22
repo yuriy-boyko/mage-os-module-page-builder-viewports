@@ -6,6 +6,8 @@ All notable changes to this module are documented in this file. The format is ba
 
 ## [Unreleased]
 
+## [0.1.2] - 2026-12-22
+
 ### Added
 - A message under the width field when the typed width is out of range (320 to 3840 px). It was ignored silently.
 - Translations of the "Page Builder Preview Widths" setting.
@@ -47,6 +49,7 @@ All notable changes to this module are documented in this file. The format is ba
 - The width picker has its own light surface with dark text, readable on the dark stage header of `Magento/backend`
   and on the light one of the Mage-OS admin theme.
 
-[Unreleased]: https://github.com/yuriy-boyko/mage-os-module-page-builder-viewports/compare/0.1.1...HEAD
+[Unreleased]: https://github.com/yuriy-boyko/mage-os-module-page-builder-viewports/compare/0.1.2...HEAD
+[0.1.2]: https://github.com/yuriy-boyko/mage-os-module-page-builder-viewports/compare/0.1.1...0.1.2
 [0.1.1]: https://github.com/yuriy-boyko/mage-os-module-page-builder-viewports/compare/0.1.0...0.1.1
 [0.1.0]: https://github.com/yuriy-boyko/mage-os-module-page-builder-viewports/releases/tag/0.1.0
